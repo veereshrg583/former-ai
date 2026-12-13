@@ -1,0 +1,5 @@
+date,commodity,market,modal_price,arrival_quantity
+2025-01-01,Tomato,Davangere,1100,
+2025-01-02,Tomato,Davangere,1150,0
+2025-01-03,Tomato,Davangere,,400
+2025-01-04,Tomato,Chikkamagaluru,1200,350

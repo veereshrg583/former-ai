@@ -1,0 +1,61 @@
+dataset_id,evaluation_method,commodity,market,model,training_range,testing_range,forecast_origin,horizon_days,N,MAE,RMSE,MAPE,zeros_excluded_from_mape,naive_MAE,naive_MAPE,improvement_pct,is_best
+synthetic,Final 14-Calendar-Day Holdout,Tomato,Davangere,Naive,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,51.45,66.33,2.78,0,51.45,2.78,0.0,False
+synthetic,Final 14-Calendar-Day Holdout,Tomato,Davangere,MA7,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,173.63,185.86,9.18,0,51.45,2.78,-237.47,False
+synthetic,Final 14-Calendar-Day Holdout,Tomato,Davangere,SeasonalMA,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,176.98,189.41,9.4,0,51.45,2.78,-243.98,False
+synthetic,Final 14-Calendar-Day Holdout,Tomato,Davangere,ARIMA,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,49.0,67.78,2.68,0,51.45,2.78,4.76,True
+synthetic,Final 14-Calendar-Day Holdout,Tomato,Davangere,RandomForest,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,198.54,212.32,10.5,0,51.45,2.78,-285.89,False
+synthetic,Final 14-Calendar-Day Holdout,Tomato,Chikkamagalore,Naive,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,82.85,120.63,4.15,0,82.85,4.15,0.0,False
+synthetic,Final 14-Calendar-Day Holdout,Tomato,Chikkamagalore,MA7,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,89.66,126.59,4.62,0,82.85,4.15,-8.22,False
+synthetic,Final 14-Calendar-Day Holdout,Tomato,Chikkamagalore,SeasonalMA,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,81.64,116.61,4.22,0,82.85,4.15,1.46,True
+synthetic,Final 14-Calendar-Day Holdout,Tomato,Chikkamagalore,ARIMA,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,82.54,120.41,4.14,0,82.85,4.15,0.37,False
+synthetic,Final 14-Calendar-Day Holdout,Tomato,Chikkamagalore,RandomForest,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,85.42,123.06,4.37,0,82.85,4.15,-3.1,False
+synthetic,Final 14-Calendar-Day Holdout,Tomato,Mysore (Bandipalya),Naive,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,53.87,81.85,3.19,0,53.87,3.19,0.0,True
+synthetic,Final 14-Calendar-Day Holdout,Tomato,Mysore (Bandipalya),MA7,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,113.31,117.86,6.36,0,53.87,3.19,-110.34,False
+synthetic,Final 14-Calendar-Day Holdout,Tomato,Mysore (Bandipalya),SeasonalMA,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,97.04,115.57,5.39,0,53.87,3.19,-80.14,False
+synthetic,Final 14-Calendar-Day Holdout,Tomato,Mysore (Bandipalya),ARIMA,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,54.05,86.65,3.23,0,53.87,3.19,-0.33,False
+synthetic,Final 14-Calendar-Day Holdout,Tomato,Mysore (Bandipalya),RandomForest,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,137.08,144.28,7.66,0,53.87,3.19,-154.46,False
+synthetic,Final 14-Calendar-Day Holdout,Onion,Davangere,Naive,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,83.76,109.58,2.49,0,83.76,2.49,0.0,False
+synthetic,Final 14-Calendar-Day Holdout,Onion,Davangere,MA7,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,102.07,124.61,3.02,0,83.76,2.49,-21.86,False
+synthetic,Final 14-Calendar-Day Holdout,Onion,Davangere,SeasonalMA,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,100.76,126.06,2.99,0,83.76,2.49,-20.3,False
+synthetic,Final 14-Calendar-Day Holdout,Onion,Davangere,ARIMA,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,81.32,107.83,2.42,0,83.76,2.49,2.91,True
+synthetic,Final 14-Calendar-Day Holdout,Onion,Davangere,RandomForest,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,107.92,131.35,3.19,0,83.76,2.49,-28.84,False
+synthetic,Final 14-Calendar-Day Holdout,Onion,Chikkamagalore,Naive,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,110.59,134.28,3.4,0,110.59,3.4,0.0,False
+synthetic,Final 14-Calendar-Day Holdout,Onion,Chikkamagalore,MA7,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,166.12,182.75,5.07,0,110.59,3.4,-50.21,False
+synthetic,Final 14-Calendar-Day Holdout,Onion,Chikkamagalore,SeasonalMA,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,167.16,181.59,5.1,0,110.59,3.4,-51.15,False
+synthetic,Final 14-Calendar-Day Holdout,Onion,Chikkamagalore,ARIMA,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,106.46,130.78,3.27,0,110.59,3.4,3.73,True
+synthetic,Final 14-Calendar-Day Holdout,Onion,Chikkamagalore,RandomForest,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,163.87,180.51,5.01,0,110.59,3.4,-48.18,False
+synthetic,Final 14-Calendar-Day Holdout,Onion,Mysore (Bandipalya),Naive,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,122.86,140.11,3.63,0,122.86,3.63,0.0,False
+synthetic,Final 14-Calendar-Day Holdout,Onion,Mysore (Bandipalya),MA7,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,129.08,146.28,3.79,0,122.86,3.63,-5.06,False
+synthetic,Final 14-Calendar-Day Holdout,Onion,Mysore (Bandipalya),SeasonalMA,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,147.14,178.32,4.36,0,122.86,3.63,-19.76,False
+synthetic,Final 14-Calendar-Day Holdout,Onion,Mysore (Bandipalya),ARIMA,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,122.0,139.19,3.61,0,122.86,3.63,0.7,True
+synthetic,Final 14-Calendar-Day Holdout,Onion,Mysore (Bandipalya),RandomForest,2024-01-01 to 2025-12-17,2025-12-18 to 2025-12-31,2025-12-17,14,14,134.26,152.1,3.94,0,122.86,3.63,-9.28,False
+bundled,Final 14-Calendar-Day Holdout,Tomato,Davangere,Naive,2023-01-03 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,5,460.0,466.9,45.0,0,460.0,45.0,0.0,False
+bundled,Final 14-Calendar-Day Holdout,Tomato,Davangere,MA7,2023-01-03 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,5,760.0,764.2,74.0,0,460.0,45.0,-65.22,False
+bundled,Final 14-Calendar-Day Holdout,Tomato,Davangere,SeasonalMA,2023-01-03 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,5,710.6,753.81,70.27,0,460.0,45.0,-54.48,False
+bundled,Final 14-Calendar-Day Holdout,Tomato,Davangere,ARIMA,2023-01-03 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,5,367.89,379.39,36.15,0,460.0,45.0,20.02,True
+bundled,Final 14-Calendar-Day Holdout,Tomato,Davangere,RandomForest,2023-01-03 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,5,820.0,826.48,79.83,0,460.0,45.0,-78.26,False
+bundled,Final 14-Calendar-Day Holdout,Tomato,Chikkamagalore,Naive,2023-01-02 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,9,333.67,404.63,16.57,0,333.67,16.57,0.0,True
+bundled,Final 14-Calendar-Day Holdout,Tomato,Chikkamagalore,MA7,2023-01-02 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,9,378.34,443.91,22.44,0,333.67,16.57,-13.39,False
+bundled,Final 14-Calendar-Day Holdout,Tomato,Chikkamagalore,SeasonalMA,2023-01-02 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,9,339.41,423.16,20.11,0,333.67,16.57,-1.72,False
+bundled,Final 14-Calendar-Day Holdout,Tomato,Chikkamagalore,ARIMA,2023-01-02 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,9,378.92,454.72,18.87,0,333.67,16.57,-13.56,False
+bundled,Final 14-Calendar-Day Holdout,Tomato,Chikkamagalore,RandomForest,2023-01-02 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,9,386.13,450.92,22.87,0,333.67,16.57,-15.72,False
+bundled,Final 14-Calendar-Day Holdout,Tomato,Mysore (Bandipalya),Naive,2023-01-01 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,6,133.33,163.3,9.7,0,133.33,9.7,0.0,False
+bundled,Final 14-Calendar-Day Holdout,Tomato,Mysore (Bandipalya),MA7,2023-01-01 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,6,1366.67,1374.77,97.45,0,133.33,9.7,-925.03,False
+bundled,Final 14-Calendar-Day Holdout,Tomato,Mysore (Bandipalya),SeasonalMA,2023-01-01 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,6,1521.36,1557.36,107.06,0,133.33,9.7,-1041.05,False
+bundled,Final 14-Calendar-Day Holdout,Tomato,Mysore (Bandipalya),ARIMA,2023-01-01 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,6,114.38,148.69,7.74,0,133.33,9.7,14.21,True
+bundled,Final 14-Calendar-Day Holdout,Tomato,Mysore (Bandipalya),RandomForest,2023-01-01 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,6,1310.67,1316.64,93.32,0,133.33,9.7,-883.03,False
+bundled,Final 14-Calendar-Day Holdout,Onion,Davangere,Naive,2023-01-02 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,6,150.0,187.08,4.59,0,150.0,4.59,0.0,False
+bundled,Final 14-Calendar-Day Holdout,Onion,Davangere,MA7,2023-01-02 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,6,150.0,187.08,4.59,0,150.0,4.59,0.0,False
+bundled,Final 14-Calendar-Day Holdout,Onion,Davangere,SeasonalMA,2023-01-02 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,6,155.54,190.88,4.76,0,150.0,4.59,-3.69,False
+bundled,Final 14-Calendar-Day Holdout,Onion,Davangere,ARIMA,2023-01-02 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,6,159.88,196.36,4.89,0,150.0,4.59,-6.59,False
+bundled,Final 14-Calendar-Day Holdout,Onion,Davangere,RandomForest,2023-01-02 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,6,145.39,181.49,4.45,0,150.0,4.59,3.07,True
+bundled,Final 14-Calendar-Day Holdout,Onion,Chikkamagalore,Naive,2023-01-04 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,8,635.38,764.02,16.58,0,635.38,16.58,0.0,True
+bundled,Final 14-Calendar-Day Holdout,Onion,Chikkamagalore,MA7,2023-01-04 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,8,668.95,807.92,17.52,0,635.38,16.58,-5.28,False
+bundled,Final 14-Calendar-Day Holdout,Onion,Chikkamagalore,SeasonalMA,2023-01-04 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,8,691.18,825.56,17.94,0,635.38,16.58,-8.78,False
+bundled,Final 14-Calendar-Day Holdout,Onion,Chikkamagalore,ARIMA,2023-01-04 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,8,638.28,768.0,16.66,0,635.38,16.58,-0.46,False
+bundled,Final 14-Calendar-Day Holdout,Onion,Chikkamagalore,RandomForest,2023-01-04 to 2024-12-17,2024-12-18 to 2024-12-31,2024-12-17,14,8,641.88,772.94,16.79,0,635.38,16.58,-1.02,False
+bundled,Final 14-Calendar-Day Holdout,Onion,Mysore (Bandipalya),Naive,2023-01-02 to 2024-12-05,2024-12-31 to 2024-12-31,2024-12-05,14,1,900.0,900.0,22.5,0,900.0,22.5,0.0,False
+bundled,Final 14-Calendar-Day Holdout,Onion,Mysore (Bandipalya),MA7,2023-01-02 to 2024-12-05,2024-12-31 to 2024-12-31,2024-12-05,14,1,771.43,771.43,19.29,0,900.0,22.5,14.29,False
+bundled,Final 14-Calendar-Day Holdout,Onion,Mysore (Bandipalya),SeasonalMA,2023-01-02 to 2024-12-05,2024-12-31 to 2024-12-31,2024-12-05,14,1,907.23,907.23,22.68,0,900.0,22.5,-0.8,False
+bundled,Final 14-Calendar-Day Holdout,Onion,Mysore (Bandipalya),ARIMA,2023-01-02 to 2024-12-05,2024-12-31 to 2024-12-31,2024-12-05,14,1,926.47,926.47,23.16,0,900.0,22.5,-2.94,False
+bundled,Final 14-Calendar-Day Holdout,Onion,Mysore (Bandipalya),RandomForest,2023-01-02 to 2024-12-05,2024-12-31 to 2024-12-31,2024-12-05,14,1,575.18,575.18,14.38,0,900.0,22.5,36.09,True

@@ -1,0 +1,123 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  fetchLiveMarketBoard,
+  LiveBoardRecord,
+  LiveBoardResponse,
+} from '@/services/marketService';
+import { setLiveMarketStatusSnapshot } from '@/services/liveMarketStatusStore';
+
+export type BoardConnectionStatus =
+  | 'loading'
+  | 'connected'
+  | 'cached'
+  | 'historical'
+  | 'offline'
+  | 'unconfigured'
+  | 'unavailable';
+
+const REFRESH_INTERVAL_MS = 15 * 60 * 1000; // 15 minutes
+
+export function useLiveMarketPrices() {
+  const [records, setRecords] = useState<LiveBoardRecord[]>([]);
+  const [meta, setMeta] = useState<Omit<LiveBoardResponse, 'records'> | null>(null);
+  const [status, setStatus] = useState<BoardConnectionStatus>('loading');
+  const [statusMessage, setStatusMessage] = useState<string>('Connecting to AGMARKNET...');
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const abortRef = useRef<AbortController | null>(null);
+
+  const load = useCallback(async (forceRefresh = false, mode: 'live' | 'historical' = 'live') => {
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    setIsRefreshing(true);
+
+    const outcome = await fetchLiveMarketBoard(
+      { state: 'Karnataka', limit: 200, force_refresh: forceRefresh, mode },
+      controller.signal
+    );
+
+    if (controller.signal.aborted) return;
+    setIsRefreshing(false);
+
+    if (outcome.ok) {
+      const { records: recs, ...rest } = outcome.data;
+      setRecords(recs);
+      setMeta(rest);
+      if (rest.connection_status === 'historical') {
+        setStatus('historical');
+        setStatusMessage(
+          `Historical Market Prices (Not Live) — Archive up to ${rest.latest_report_date ?? '2024-12-31'}`
+        );
+      } else {
+        setStatus(rest.cached ? 'cached' : 'connected');
+        setStatusMessage(
+          rest.cached
+            ? `Cached Data — Report date ${rest.latest_report_date ?? 'N/A'}`
+            : 'Connected — Latest reports available'
+        );
+      }
+      return;
+    }
+
+    if (outcome.reason === 'canceled') return;
+    const errReason = outcome.reason;
+
+    setRecords((prev) => {
+      if (prev.length > 0 && status !== 'historical') {
+        setStatus('cached');
+        setStatusMessage(`Cached Data — Offline fallback (${outcome.message})`);
+      } else {
+        setStatus(errReason);
+        setStatusMessage(outcome.message);
+      }
+      return prev;
+    });
+  }, [status]);
+
+  useEffect(() => {
+    void load(false, 'live');
+    const id = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void load(false, 'live');
+      }
+    }, REFRESH_INTERVAL_MS);
+    return () => {
+      window.clearInterval(id);
+      abortRef.current?.abort();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    setLiveMarketStatusSnapshot({
+      status,
+      statusMessage,
+      recordCount: records.length,
+      latestReportDate: meta?.latest_report_date ?? null,
+      fetchedAt: meta?.fetched_at ?? null,
+    });
+  }, [status, statusMessage, records.length, meta?.latest_report_date, meta?.fetched_at]);
+
+  const refresh = useCallback(() => {
+    void load(true, status === 'historical' ? 'historical' : 'live');
+  }, [load, status]);
+
+  const loadHistoricalFallback = useCallback(() => {
+    void load(false, 'historical');
+  }, [load]);
+
+  const tryLiveFeed = useCallback(() => {
+    void load(true, 'live');
+  }, [load]);
+
+  return {
+    records,
+    meta,
+    status,
+    statusMessage,
+    isRefreshing,
+    refresh,
+    loadHistoricalFallback,
+    tryLiveFeed,
+  };
+}

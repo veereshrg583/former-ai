@@ -1,0 +1,96 @@
+{
+  "Onion": {
+    "Davangere": {
+      "ARIMA": [
+        "Modal_Price"
+      ],
+      "RandomForest": [
+        "last",
+        "prior",
+        "mean7",
+        "mean28",
+        "weekday",
+        "month",
+        "arrivals_q",
+        "mean_arrivals7",
+        "horizon"
+      ]
+    },
+    "Chikkamagalore": {
+      "ARIMA": [
+        "Modal_Price"
+      ],
+      "RandomForest": [
+        "last",
+        "prior",
+        "mean7",
+        "mean28",
+        "weekday",
+        "month",
+        "arrivals_q",
+        "mean_arrivals7",
+        "horizon"
+      ]
+    },
+    "Mysore (Bandipalya)": {
+      "ARIMA": [
+        "Modal_Price"
+      ],
+      "RandomForest": [
+        "last",
+        "prior",
+        "mean7",
+        "mean28",
+        "weekday",
+        "month",
+        "arrivals_q",
+        "mean_arrivals7",
+        "horizon"
+      ]
+    }
+  },
+  "Tomato": {
+    "Davangere": {
+      "ARIMA": [
+        "Modal_Price"
+      ],
+      "RandomForest": [
+        "last",
+        "prior",
+        "mean7",
+        "mean28",
+        "weekday",
+        "month",
+        "horizon"
+      ]
+    },
+    "Chikkamagalore": {
+      "ARIMA": [
+        "Modal_Price"
+      ],
+      "RandomForest": [
+        "last",
+        "prior",
+        "mean7",
+        "mean28",
+        "weekday",
+        "month",
+        "horizon"
+      ]
+    },
+    "Mysore (Bandipalya)": {
+      "ARIMA": [
+        "Modal_Price"
+      ],
+      "RandomForest": [
+        "last",
+        "prior",
+        "mean7",
+        "mean28",
+        "weekday",
+        "month",
+        "horizon"
+      ]
+    }
+  }
+}

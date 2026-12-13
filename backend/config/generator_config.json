@@ -1,0 +1,11 @@
+{
+  "seed": 42,
+  "start_date": "2024-01-01",
+  "end_date": "2025-12-31",
+  "commodities": ["Tomato", "Onion"],
+  "markets": ["Davangere", "Chikkamagalore", "Mysore (Bandipalya)"],
+  "missing_rate": 0.03,
+  "outlier_rate": 0.008,
+  "price_unit": "INR/quintal",
+  "arrival_unit": "quintals"
+}

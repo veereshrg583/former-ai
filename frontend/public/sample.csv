@@ -1,0 +1,13 @@
+date,commodity,market,modal_price_rs_per_q,arrivals_q,demand_q,notes
+2026-06-01,Tomato,Davanagere,2030,1150,1000,"Morning auction, Grade A"
+2026-06-02,Tomato,Davanagere,2100,1180,1000,"Steady local arrivals"
+2026-06-03,Tomato,Davanagere,2075,,1000,"Missing arrivals cell example"
+2026-06-04,Tomato,Bengaluru,2545,860,1000,"High retail demand"
+2026-06-04,Tomato,Bengaluru,2545,860,1000,"High retail demand"
+2026-06-05,Tomato,Mysuru,2320,1000,1000,"Balanced arrivals"
+2026-06-06,Onion,Davanagere,1700,1250,1000,"Dry cured lots"
+2026-06-07,Onion,Bengaluru,1850,910,1000,"Good quality bulbs"
+2026-06-08,Onion,Mysuru,1920,1050,1000,""
+2026-06-09,Tomato,Davanagere,2210,1200,1000,"Afternoon lot cleared"
+2026-06-10,Onion,Davanagere,1835,1250,1000,"Standard mandi grade"
+2026-06-11,Tomato,Bengaluru,2695,860,1000,"Strong wholesale bidding"

@@ -1,0 +1,22 @@
+{
+  "markets": [
+    {
+      "market": "Davangere",
+      "arrivals_q": 1200,
+      "demand_q": 1000,
+      "free_storage_q": 100
+    },
+    {
+      "market": "Chikkamagalore",
+      "arrivals_q": 1050,
+      "demand_q": 1000,
+      "free_storage_q": 100
+    },
+    {
+      "market": "Mysore (Bandipalya)",
+      "arrivals_q": 800,
+      "demand_q": 1000,
+      "free_storage_q": 100
+    }
+  ]
+}

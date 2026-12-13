@@ -1,0 +1,55 @@
+.balance-page{color:#192c22;padding-bottom:90px;font-variant-numeric:tabular-nums}
+.balance-view.card-surface{isolation:isolate;position:relative;overflow:hidden;background:#fff8e9;border-color:#ebddbf}
+.harvest-route{position:absolute;right:0;bottom:0;width:63%;height:100%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 32%)}
+.balance-pause{position:absolute;right:18px;top:18px;display:grid;place-items:center;background:#ffffffe0;border:1px solid #174d3520;border-radius:50%;width:34px;height:34px}
+.ag-truck{animation:ag-drive 11s ease-in-out infinite}
+.ag-birds{animation:ag-flight 10s ease-in-out infinite alternate}
+.still .ag-truck,.still .ag-birds{animation-play-state:paused}
+@keyframes ag-drive{0%,100%{transform:translateX(-135px);opacity:0}10%,76%{opacity:1}65%,83%{transform:translateX(95px)}83%,99%{opacity:0}}
+@keyframes ag-flight{to{transform:translate(70px,-26px)}}
+.balance-copy{width:50%;padding:clamp(24px,2.2vw,38px);animation:balance-enter .6s ease-out}
+@keyframes balance-enter{from{transform:translateY(10px);opacity:0}}
+.balance-label,.balance-row button,.balance-fields span,.balance-stock,.balance-parts span{display:flex;align-items:center;gap:7px}
+.balance-label{color:#87500d;text-transform:uppercase;letter-spacing:.105em;font-weight:700;font-size:12px}
+.balance-copy h2{font-size:clamp(32px,3.4vw,56px);line-height:1.12;letter-spacing:-.048em;font-weight:700;color:#154932;margin:12px 0 9px;overflow-wrap:anywhere}
+.balance-copy em{font-family:Georgia,serif;font-weight:500}
+.balance-copy p{color:#425849;font-size:clamp(14px,1.1vw,17px);max-width:49ch;line-height:1.6}
+.balance-stats,.balance-parts{display:flex;gap:clamp(12px,2vw,32px);flex-wrap:wrap;color:#4e6357;font-size:12px}
+.balance-stats{margin-top:22px}
+.balance-stats div+div{border-left:1px solid #174d3526;padding-left:clamp(12px,1.7vw,26px)}
+.balance-page strong{display:block;font-size:clamp(18px,1.5vw,23px);letter-spacing:-.025em;color:#163d2a;margin-top:2px}
+.balance-duo{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+.balance-box{padding:clamp(17px,1.6vw,26px);min-width:0}
+.balance-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px}
+.balance-row h3{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.balance-row button,.balance-stock{font-size:12px;font-weight:600;color:#1b6843;cursor:pointer}
+.balance-box p{font-size:12px;color:#5b7065;margin-top:6px}
+.balance-fields,.balance-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 14px}
+.balance-fields label{font-size:12px;font-weight:600}
+.balance-fields input{margin-top:8px;border-radius:12px;padding:10px 12px;width:100%;background:#f6f9f5;border:1px solid #d5e3d9;font-size:16px;outline-color:#267447}
+.balance-stock{width:fit-content}
+.balance-stock input{width:16px;height:16px;accent-color:#174d35}
+.balance-source{color:#22533c;background:#edf7ef;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.balance-track{display:flex;background:#edf1ed;border-radius:12px;overflow:hidden;height:15px;margin:22px 0 12px}
+.balance-track i{transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.balance-parts{margin:12px 0}
+.balance-parts i{border-radius:50%;width:9px;height:9px;flex-shrink:0}
+@media(min-width:1001px){.harvest-route{height:auto;min-height:100%;object-fit:cover}}
+@media(max-width:1000px){.balance-duo{grid-template-columns:1fr}.balance-copy{width:60%}.balance-stats{gap:10px}.balance-stats div+div{padding-left:10px}}
+@media(max-width:760px){
+.balance-copy{width:100%;padding:22px 16px 0}.balance-label{padding-right:35px;font-size:10px}
+.harvest-route{position:relative;width:100%;height:auto;mask-image:linear-gradient(transparent,#000 26%);margin-top:8px}
+.balance-view{display:flex;flex-direction:column-reverse}
+.balance-stats,.balance-parts{display:grid;grid-template-columns:repeat(3,1fr);font-size:11px;gap:6px}
+.balance-page strong{font-size:16px}.balance-parts span{gap:4px}.balance-fields{grid-template-columns:1fr}
+.balance-fields label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.balance-fields input{width:39%;margin:0}.balance-pause{top:12px;right:12px}
+}
+@media(prefers-reduced-motion:reduce){.balance-page *{animation:none!important;transition:none!important}.balance-pause{display:none}}
+@media(min-width:761px) and (max-width:1150px){
+.harvest-route{width:51%;height:auto;mask-image:linear-gradient(90deg,transparent,#000 26%),linear-gradient(transparent,#000 24%);mask-composite:intersect}
+.balance-copy{width:53%;padding-right:0}
+.balance-view{display:flex;align-items:center;min-height:240px}
+}
+@media(min-width:1151px){.balance-view{min-height:min(21vw,365px);display:flex;align-items:center}}
+@media(max-width:500px){.balance-row{justify-content:flex-start;gap:13px}.balance-row h3{font-size:16px}}

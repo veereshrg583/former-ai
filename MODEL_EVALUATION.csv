@@ -1,0 +1,25 @@
+commodity,market,model,training_cutoff,evaluation_period,horizon_days,N,MAE,RMSE,naive_MAE,improvement_pct
+Tomato,Davangere,ARIMA,2024-12-31,Sep-Dec 2024 expanding-window,7,21,326.74,470.52,314.29,-3.96
+Tomato,Davangere,MA7,2024-12-31,Sep-Dec 2024 expanding-window,7,21,517.69,633.15,314.29,-64.72
+Tomato,Davangere,Naive,2024-12-31,Sep-Dec 2024 expanding-window,7,21,314.29,473.09,314.29,0.0
+Tomato,Davangere,RandomForest,2024-12-31,Sep-Dec 2024 expanding-window,7,21,546.32,670.71,314.29,-73.83
+Onion,Davangere,ARIMA,2024-12-31,Sep-Dec 2024 expanding-window,7,22,86.36,139.81,86.36,0.0
+Onion,Davangere,MA7,2024-12-31,Sep-Dec 2024 expanding-window,7,22,79.22,129.29,86.36,8.27
+Onion,Davangere,Naive,2024-12-31,Sep-Dec 2024 expanding-window,7,22,86.36,139.81,86.36,0.0
+Onion,Davangere,RandomForest,2024-12-31,Sep-Dec 2024 expanding-window,7,22,98.34,133.29,86.36,-13.86
+Tomato,Chikkamagalore,ARIMA,2024-12-31,Sep-Dec 2024 expanding-window,7,21,229.33,369.2,210.24,-9.08
+Tomato,Chikkamagalore,MA7,2024-12-31,Sep-Dec 2024 expanding-window,7,21,424.85,510.21,210.24,-102.08
+Tomato,Chikkamagalore,Naive,2024-12-31,Sep-Dec 2024 expanding-window,7,21,210.24,357.66,210.24,0.0
+Tomato,Chikkamagalore,RandomForest,2024-12-31,Sep-Dec 2024 expanding-window,7,21,235.51,302.59,210.24,-12.02
+Onion,Chikkamagalore,ARIMA,2024-12-31,Sep-Dec 2024 expanding-window,7,20,314.4,430.22,312.9,-0.48
+Onion,Chikkamagalore,MA7,2024-12-31,Sep-Dec 2024 expanding-window,7,20,425.83,553.92,312.9,-36.09
+Onion,Chikkamagalore,Naive,2024-12-31,Sep-Dec 2024 expanding-window,7,20,312.9,430.12,312.9,0.0
+Onion,Chikkamagalore,RandomForest,2024-12-31,Sep-Dec 2024 expanding-window,7,20,393.17,498.02,312.9,-25.65
+Tomato,Mysore (Bandipalya),ARIMA,2024-12-31,Sep-Dec 2024 expanding-window,7,23,477.58,593.58,447.83,-6.64
+Tomato,Mysore (Bandipalya),MA7,2024-12-31,Sep-Dec 2024 expanding-window,7,23,737.27,840.41,447.83,-64.63
+Tomato,Mysore (Bandipalya),Naive,2024-12-31,Sep-Dec 2024 expanding-window,7,23,447.83,582.72,447.83,0.0
+Tomato,Mysore (Bandipalya),RandomForest,2024-12-31,Sep-Dec 2024 expanding-window,7,23,444.52,570.17,447.83,0.74
+Onion,Mysore (Bandipalya),ARIMA,2024-12-31,Sep-Dec 2024 expanding-window,7,20,310.55,407.62,327.5,5.18
+Onion,Mysore (Bandipalya),MA7,2024-12-31,Sep-Dec 2024 expanding-window,7,20,356.79,425.43,327.5,-8.94
+Onion,Mysore (Bandipalya),Naive,2024-12-31,Sep-Dec 2024 expanding-window,7,20,327.5,415.48,327.5,0.0
+Onion,Mysore (Bandipalya),RandomForest,2024-12-31,Sep-Dec 2024 expanding-window,7,20,232.94,337.11,327.5,28.87

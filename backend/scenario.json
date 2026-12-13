@@ -1,0 +1,30 @@
+{
+  "commodity": "Onion",
+  "quantity": 100,
+  "inputs": {
+    "Davangere": {
+      "arrivals": 1000,
+      "demand": 1000,
+      "free_storage": 100,
+      "transport": 50,
+      "arrival_change_pct": 30,
+      "demand_change_pct": 0
+    },
+    "Chikkamagalore": {
+      "arrivals": 1000,
+      "demand": 1000,
+      "free_storage": 100,
+      "transport": 70,
+      "arrival_change_pct": 0,
+      "demand_change_pct": 20
+    },
+    "Mysore (Bandipalya)": {
+      "arrivals": 1000,
+      "demand": 1000,
+      "free_storage": 100,
+      "transport": 90,
+      "arrival_change_pct": 0,
+      "demand_change_pct": 0
+    }
+  }
+}

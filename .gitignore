@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+frontend/.env
+frontend/backend/.env
+backend/.env
+
+# Build & Cache
+dist/
+dist-ssr/
+*.tsbuildinfo
+.pytest_cache/
+.vite/
+*.log
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+
+# Local RAG vector store & runtime SQLite DBs (regenerated at runtime)
+frontend/backend/vector_db/
+backend/data/
+*.db
+*.sqlite3
+*.zip

@@ -1,0 +1,12 @@
+node_modules/
+dist-ssr/
+*.local
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+backend/.env
+backend/**/__pycache__/
+backend/.venv/
+backend/vector_db/

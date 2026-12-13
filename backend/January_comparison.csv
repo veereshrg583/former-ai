@@ -1,0 +1,169 @@
+Market,Commodity,Date,model,prediction,Modal_Price
+Chikkamagalore,Tomato,2025-01-01,Naive,1989.0,1510.0
+Chikkamagalore,Tomato,2025-01-02,Naive,1989.0,1598.0
+Chikkamagalore,Tomato,2025-01-03,Naive,1989.0,1754.0
+Chikkamagalore,Tomato,2025-01-04,Naive,1989.0,1699.0
+Chikkamagalore,Tomato,2025-01-05,Naive,1989.0,
+Chikkamagalore,Tomato,2025-01-06,Naive,1989.0,1528.0
+Chikkamagalore,Tomato,2025-01-07,Naive,1989.0,1449.0
+Chikkamagalore,Tomato,2025-01-01,MA7,1880.142857142857,1510.0
+Chikkamagalore,Tomato,2025-01-02,MA7,1880.142857142857,1598.0
+Chikkamagalore,Tomato,2025-01-03,MA7,1880.142857142857,1754.0
+Chikkamagalore,Tomato,2025-01-04,MA7,1880.142857142857,1699.0
+Chikkamagalore,Tomato,2025-01-05,MA7,1880.142857142857,
+Chikkamagalore,Tomato,2025-01-06,MA7,1880.142857142857,1528.0
+Chikkamagalore,Tomato,2025-01-07,MA7,1880.142857142857,1449.0
+Chikkamagalore,Tomato,2025-01-01,ARIMA,1993.294380588612,1510.0
+Chikkamagalore,Tomato,2025-01-02,ARIMA,1991.8757879240084,1598.0
+Chikkamagalore,Tomato,2025-01-03,ARIMA,1992.344401524164,1754.0
+Chikkamagalore,Tomato,2025-01-04,ARIMA,1992.1896011281588,1699.0
+Chikkamagalore,Tomato,2025-01-05,ARIMA,1992.2407374216752,
+Chikkamagalore,Tomato,2025-01-06,ARIMA,1992.223845213502,1528.0
+Chikkamagalore,Tomato,2025-01-07,ARIMA,1992.2294253343389,1449.0
+Chikkamagalore,Tomato,2025-01-01,RandomForest,2104.591468253968,1510.0
+Chikkamagalore,Tomato,2025-01-02,RandomForest,2116.986468253968,1598.0
+Chikkamagalore,Tomato,2025-01-03,RandomForest,2133.456289682539,1754.0
+Chikkamagalore,Tomato,2025-01-04,RandomForest,2151.590072150072,1699.0
+Chikkamagalore,Tomato,2025-01-05,RandomForest,2219.456351911977,
+Chikkamagalore,Tomato,2025-01-06,RandomForest,2275.6063591269835,1528.0
+Chikkamagalore,Tomato,2025-01-07,RandomForest,2307.3089781746025,1449.0
+Chikkamagalore,Onion,2025-01-01,Naive,3921.0,4023.0
+Chikkamagalore,Onion,2025-01-02,Naive,3921.0,3921.0
+Chikkamagalore,Onion,2025-01-03,Naive,3921.0,4055.0
+Chikkamagalore,Onion,2025-01-04,Naive,3921.0,4000.0
+Chikkamagalore,Onion,2025-01-05,Naive,3921.0,
+Chikkamagalore,Onion,2025-01-06,Naive,3921.0,3876.0
+Chikkamagalore,Onion,2025-01-07,Naive,3921.0,4168.0
+Chikkamagalore,Onion,2025-01-01,MA7,4227.714285714285,4023.0
+Chikkamagalore,Onion,2025-01-02,MA7,4227.714285714285,3921.0
+Chikkamagalore,Onion,2025-01-03,MA7,4227.714285714285,4055.0
+Chikkamagalore,Onion,2025-01-04,MA7,4227.714285714285,4000.0
+Chikkamagalore,Onion,2025-01-05,MA7,4227.714285714285,
+Chikkamagalore,Onion,2025-01-06,MA7,4227.714285714285,3876.0
+Chikkamagalore,Onion,2025-01-07,MA7,4227.714285714285,4168.0
+Chikkamagalore,Onion,2025-01-01,ARIMA,3952.88430703514,4023.0
+Chikkamagalore,Onion,2025-01-02,ARIMA,3940.0158382362656,3921.0
+Chikkamagalore,Onion,2025-01-03,ARIMA,3945.2095371002583,4055.0
+Chikkamagalore,Onion,2025-01-04,ARIMA,3943.113366350542,4000.0
+Chikkamagalore,Onion,2025-01-05,ARIMA,3943.959378398416,
+Chikkamagalore,Onion,2025-01-06,ARIMA,3943.617928931456,3876.0
+Chikkamagalore,Onion,2025-01-07,ARIMA,3943.755737534513,4168.0
+Chikkamagalore,Onion,2025-01-01,RandomForest,4212.570823412699,4023.0
+Chikkamagalore,Onion,2025-01-02,RandomForest,4173.537906746033,3921.0
+Chikkamagalore,Onion,2025-01-03,RandomForest,4203.785823412699,4055.0
+Chikkamagalore,Onion,2025-01-04,RandomForest,4214.764226190476,4000.0
+Chikkamagalore,Onion,2025-01-05,RandomForest,4225.127380952381,
+Chikkamagalore,Onion,2025-01-06,RandomForest,4235.811017316017,3876.0
+Chikkamagalore,Onion,2025-01-07,RandomForest,4165.477614538238,4168.0
+Davangere,Tomato,2025-01-01,Naive,1000.0,1000.0
+Davangere,Tomato,2025-01-02,Naive,1000.0,1000.0
+Davangere,Tomato,2025-01-03,Naive,1000.0,1000.0
+Davangere,Tomato,2025-01-04,Naive,1000.0,1000.0
+Davangere,Tomato,2025-01-05,Naive,1000.0,
+Davangere,Tomato,2025-01-06,Naive,1000.0,
+Davangere,Tomato,2025-01-07,Naive,1000.0,800.0
+Davangere,Tomato,2025-01-01,MA7,1242.857142857143,1000.0
+Davangere,Tomato,2025-01-02,MA7,1242.857142857143,1000.0
+Davangere,Tomato,2025-01-03,MA7,1242.857142857143,1000.0
+Davangere,Tomato,2025-01-04,MA7,1242.857142857143,1000.0
+Davangere,Tomato,2025-01-05,MA7,1242.857142857143,
+Davangere,Tomato,2025-01-06,MA7,1242.857142857143,
+Davangere,Tomato,2025-01-07,MA7,1242.857142857143,800.0
+Davangere,Tomato,2025-01-01,ARIMA,1007.1364174561065,1000.0
+Davangere,Tomato,2025-01-02,ARIMA,1004.735302270537,1000.0
+Davangere,Tomato,2025-01-03,ARIMA,1005.543180196658,1000.0
+Davangere,Tomato,2025-01-04,ARIMA,1005.2713620234042,1000.0
+Davangere,Tomato,2025-01-05,ARIMA,1005.3628178200315,
+Davangere,Tomato,2025-01-06,ARIMA,1005.3320466518031,
+Davangere,Tomato,2025-01-07,ARIMA,1005.3423999025435,800.0
+Davangere,Tomato,2025-01-01,RandomForest,1088.3531746031745,1000.0
+Davangere,Tomato,2025-01-02,RandomForest,1129.5426587301586,1000.0
+Davangere,Tomato,2025-01-03,RandomForest,1151.0328282828282,1000.0
+Davangere,Tomato,2025-01-04,RandomForest,1159.6022727272727,1000.0
+Davangere,Tomato,2025-01-05,RandomForest,1172.0814393939395,
+Davangere,Tomato,2025-01-06,RandomForest,1171.6304112554112,
+Davangere,Tomato,2025-01-07,RandomForest,1161.0698953823953,800.0
+Davangere,Onion,2025-01-01,Naive,3300.0,3300.0
+Davangere,Onion,2025-01-02,Naive,3300.0,3300.0
+Davangere,Onion,2025-01-03,Naive,3300.0,3300.0
+Davangere,Onion,2025-01-04,Naive,3300.0,3300.0
+Davangere,Onion,2025-01-05,Naive,3300.0,
+Davangere,Onion,2025-01-06,Naive,3300.0,3300.0
+Davangere,Onion,2025-01-07,Naive,3300.0,3300.0
+Davangere,Onion,2025-01-01,MA7,3371.4285714285716,3300.0
+Davangere,Onion,2025-01-02,MA7,3371.4285714285716,3300.0
+Davangere,Onion,2025-01-03,MA7,3371.4285714285716,3300.0
+Davangere,Onion,2025-01-04,MA7,3371.4285714285716,3300.0
+Davangere,Onion,2025-01-05,MA7,3371.4285714285716,
+Davangere,Onion,2025-01-06,MA7,3371.4285714285716,3300.0
+Davangere,Onion,2025-01-07,MA7,3371.4285714285716,3300.0
+Davangere,Onion,2025-01-01,ARIMA,3300.0,3300.0
+Davangere,Onion,2025-01-02,ARIMA,3300.0,3300.0
+Davangere,Onion,2025-01-03,ARIMA,3300.0,3300.0
+Davangere,Onion,2025-01-04,ARIMA,3300.0,3300.0
+Davangere,Onion,2025-01-05,ARIMA,3300.0,
+Davangere,Onion,2025-01-06,ARIMA,3300.0,3300.0
+Davangere,Onion,2025-01-07,ARIMA,3300.0,3300.0
+Davangere,Onion,2025-01-01,RandomForest,3258.0252976190473,3300.0
+Davangere,Onion,2025-01-02,RandomForest,3234.4776785714284,3300.0
+Davangere,Onion,2025-01-03,RandomForest,3232.006944444445,3300.0
+Davangere,Onion,2025-01-04,RandomForest,3216.5486111111118,3300.0
+Davangere,Onion,2025-01-05,RandomForest,3205.0575396825398,
+Davangere,Onion,2025-01-06,RandomForest,3119.3244047619055,3300.0
+Davangere,Onion,2025-01-07,RandomForest,3122.7827380952385,3300.0
+Mysore (Bandipalya),Tomato,2025-01-01,Naive,1200.0,
+Mysore (Bandipalya),Tomato,2025-01-02,Naive,1200.0,1200.0
+Mysore (Bandipalya),Tomato,2025-01-03,Naive,1200.0,1000.0
+Mysore (Bandipalya),Tomato,2025-01-04,Naive,1200.0,
+Mysore (Bandipalya),Tomato,2025-01-05,Naive,1200.0,
+Mysore (Bandipalya),Tomato,2025-01-06,Naive,1200.0,1000.0
+Mysore (Bandipalya),Tomato,2025-01-07,Naive,1200.0,1200.0
+Mysore (Bandipalya),Tomato,2025-01-01,MA7,1442.857142857143,
+Mysore (Bandipalya),Tomato,2025-01-02,MA7,1442.857142857143,1200.0
+Mysore (Bandipalya),Tomato,2025-01-03,MA7,1442.857142857143,1000.0
+Mysore (Bandipalya),Tomato,2025-01-04,MA7,1442.857142857143,
+Mysore (Bandipalya),Tomato,2025-01-05,MA7,1442.857142857143,
+Mysore (Bandipalya),Tomato,2025-01-06,MA7,1442.857142857143,1000.0
+Mysore (Bandipalya),Tomato,2025-01-07,MA7,1442.857142857143,1200.0
+Mysore (Bandipalya),Tomato,2025-01-01,ARIMA,1311.887809216549,
+Mysore (Bandipalya),Tomato,2025-01-02,ARIMA,1249.2933999601548,1200.0
+Mysore (Bandipalya),Tomato,2025-01-03,ARIMA,1284.311156564665,1000.0
+Mysore (Bandipalya),Tomato,2025-01-04,ARIMA,1264.72085621388,
+Mysore (Bandipalya),Tomato,2025-01-05,ARIMA,1275.6804351545977,
+Mysore (Bandipalya),Tomato,2025-01-06,ARIMA,1269.549218766534,1000.0
+Mysore (Bandipalya),Tomato,2025-01-07,ARIMA,1272.9792606139993,1200.0
+Mysore (Bandipalya),Tomato,2025-01-01,RandomForest,1191.1572420634916,
+Mysore (Bandipalya),Tomato,2025-01-02,RandomForest,1176.487599206349,1200.0
+Mysore (Bandipalya),Tomato,2025-01-03,RandomForest,1187.0019841269839,1000.0
+Mysore (Bandipalya),Tomato,2025-01-04,RandomForest,1187.5565476190475,
+Mysore (Bandipalya),Tomato,2025-01-05,RandomForest,1153.6636904761904,
+Mysore (Bandipalya),Tomato,2025-01-06,RandomForest,1134.3204365079364,1000.0
+Mysore (Bandipalya),Tomato,2025-01-07,RandomForest,1103.3829365079364,1200.0
+Mysore (Bandipalya),Onion,2025-01-01,Naive,4000.0,
+Mysore (Bandipalya),Onion,2025-01-02,Naive,4000.0,3800.0
+Mysore (Bandipalya),Onion,2025-01-03,Naive,4000.0,
+Mysore (Bandipalya),Onion,2025-01-04,Naive,4000.0,
+Mysore (Bandipalya),Onion,2025-01-05,Naive,4000.0,
+Mysore (Bandipalya),Onion,2025-01-06,Naive,4000.0,
+Mysore (Bandipalya),Onion,2025-01-07,Naive,4000.0,
+Mysore (Bandipalya),Onion,2025-01-01,MA7,4700.0,
+Mysore (Bandipalya),Onion,2025-01-02,MA7,4700.0,3800.0
+Mysore (Bandipalya),Onion,2025-01-03,MA7,4700.0,
+Mysore (Bandipalya),Onion,2025-01-04,MA7,4700.0,
+Mysore (Bandipalya),Onion,2025-01-05,MA7,4700.0,
+Mysore (Bandipalya),Onion,2025-01-06,MA7,4700.0,
+Mysore (Bandipalya),Onion,2025-01-07,MA7,4700.0,
+Mysore (Bandipalya),Onion,2025-01-01,ARIMA,4025.464210491403,
+Mysore (Bandipalya),Onion,2025-01-02,ARIMA,4013.8048888671606,3800.0
+Mysore (Bandipalya),Onion,2025-01-03,ARIMA,4019.1433532496876,
+Mysore (Bandipalya),Onion,2025-01-04,ARIMA,4016.6990256222334,
+Mysore (Bandipalya),Onion,2025-01-05,ARIMA,4017.818212175185,
+Mysore (Bandipalya),Onion,2025-01-06,ARIMA,4017.3057691924037,
+Mysore (Bandipalya),Onion,2025-01-07,ARIMA,4017.540401935184,
+Mysore (Bandipalya),Onion,2025-01-01,RandomForest,3495.191086691086,
+Mysore (Bandipalya),Onion,2025-01-02,RandomForest,3496.7089438339435,3800.0
+Mysore (Bandipalya),Onion,2025-01-03,RandomForest,3496.7089438339435,
+Mysore (Bandipalya),Onion,2025-01-04,RandomForest,3501.0420066045067,
+Mysore (Bandipalya),Onion,2025-01-05,RandomForest,3506.833673271173,
+Mysore (Bandipalya),Onion,2025-01-06,RandomForest,3406.1315628815623,
+Mysore (Bandipalya),Onion,2025-01-07,RandomForest,3415.2565628815623,
