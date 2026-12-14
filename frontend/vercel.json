@@ -3,6 +3,42 @@
     {
       "source": "/api/:path*",
       "destination": "https://former-ai.onrender.com/api/:path*"
+    },
+    {
+      "source": "/health",
+      "destination": "https://former-ai.onrender.com/health"
+    },
+    {
+      "source": "/predict",
+      "destination": "https://former-ai.onrender.com/predict"
+    },
+    {
+      "source": "/tomato-pilot",
+      "destination": "https://former-ai.onrender.com/tomato-pilot"
+    },
+    {
+      "source": "/metrics",
+      "destination": "https://former-ai.onrender.com/metrics"
+    },
+    {
+      "source": "/scenario",
+      "destination": "https://former-ai.onrender.com/scenario"
+    },
+    {
+      "source": "/market-prices",
+      "destination": "https://former-ai.onrender.com/market-prices"
+    },
+    {
+      "source": "/historical",
+      "destination": "https://former-ai.onrender.com/historical"
+    },
+    {
+      "source": "/volatility",
+      "destination": "https://former-ai.onrender.com/volatility"
+    },
+    {
+      "source": "/model-comparison",
+      "destination": "https://former-ai.onrender.com/model-comparison"
     }
   ]
 }
