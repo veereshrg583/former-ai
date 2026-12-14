@@ -1,0 +1,27 @@
+name: Frontend verification
+on:
+  push:
+    branches: [fix/production-api-connectivity, main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Verify production routes
+        run: |
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const {rewrites}=JSON.parse(fs.readFileSync("vercel.json","utf8")); for(const route of ["/api/:path*","/health","/predict","/market-prices","/historical","/metrics","/scenario","/tomato-pilot","/volatility","/model-comparison"]) assert.ok(rewrites.some(r=>r.source===route&&r.destination==="https://former-ai.onrender.com"+route),route); assert.ok(fs.existsSync("dist/index.html"));'
