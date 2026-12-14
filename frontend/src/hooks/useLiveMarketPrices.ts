@@ -33,12 +33,27 @@ export function useLiveMarketPrices() {
     abortRef.current = controller;
     setIsRefreshing(true);
 
-    const outcome = await fetchLiveMarketBoard(
+    let outcome = await fetchLiveMarketBoard(
       { state: 'Karnataka', limit: 200, force_refresh: forceRefresh, mode },
       controller.signal
     );
 
     if (controller.signal.aborted) return;
+
+    // If the live provider is unavailable, show only clearly labeled archive data.
+    // The regular live polling and Try Live Feed action continue to retry the provider.
+    const liveUnavailable = mode === 'live' && !outcome.ok && outcome.reason !== 'canceled';
+    if (liveUnavailable) {
+      const historical = await fetchLiveMarketBoard(
+        { state: 'Karnataka', limit: 200, mode: 'historical' },
+        controller.signal
+      );
+      if (controller.signal.aborted) return;
+      if (historical.ok && historical.data.connection_status === 'historical' && !historical.data.is_live) {
+        outcome = historical;
+      }
+    }
+
     setIsRefreshing(false);
 
     if (outcome.ok) {
@@ -48,7 +63,7 @@ export function useLiveMarketPrices() {
       if (rest.connection_status === 'historical') {
         setStatus('historical');
         setStatusMessage(
-          `Historical Market Prices (Not Live) — Archive up to ${rest.latest_report_date ?? '2024-12-31'}`
+          `${liveUnavailable ? 'Live feed unavailable — ' : ''}Historical Market Prices (Not Live) — Archive up to ${rest.latest_report_date ?? '2024-12-31'}`
         );
       } else if (rest.connection_status === 'no_reports' || recs.length === 0) {
         setStatus('no_reports');
