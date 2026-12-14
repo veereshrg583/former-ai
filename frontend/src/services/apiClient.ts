@@ -3,7 +3,7 @@ import axios, { AxiosError } from 'axios';
 export const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL?.trim() ||
   import.meta.env.VITE_AI_BACKEND_URL?.trim() ||
-  'http://localhost:8000';
+  (import.meta.env.PROD ? window.location.origin : 'http://localhost:8000');
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
