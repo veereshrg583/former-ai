@@ -34,3 +34,6 @@ backend/data/
 *.db
 *.sqlite3
 *.zip
+
+.vercel
+.env*
