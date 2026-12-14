@@ -26,8 +26,15 @@ export function useLiveMarketPrices() {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const bgFollowupRef = useRef<number | null>(null);
+  const lastSuccessfulRef = useRef<LiveBoardResponse | null>(null);
+  const requestedModeRef = useRef<'live' | 'historical'>('live');
 
   const load = useCallback(async (forceRefresh = false, mode: 'live' | 'historical' = 'live') => {
+    requestedModeRef.current = mode;
+    if (bgFollowupRef.current !== null) {
+      window.clearTimeout(bgFollowupRef.current);
+      bgFollowupRef.current = null;
+    }
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
@@ -43,7 +50,10 @@ export function useLiveMarketPrices() {
     // If the live provider is unavailable, show only clearly labeled archive data.
     // The regular live polling and Try Live Feed action continue to retry the provider.
     const liveUnavailable = mode === 'live' && !outcome.ok && outcome.reason !== 'canceled';
-    if (liveUnavailable) {
+    const previous = lastSuccessfulRef.current;
+    if (liveUnavailable && previous && previous.records.length > 0 && previous.connection_status !== 'historical') {
+      outcome = { ok: true, data: { ...previous, connection_status: 'cached', cached: true, is_live: false, refresh_in_progress: false } };
+    } else if (liveUnavailable) {
       const historical = await fetchLiveMarketBoard(
         { state: 'Karnataka', limit: 200, mode: 'historical' },
         controller.signal
@@ -57,6 +67,7 @@ export function useLiveMarketPrices() {
     setIsRefreshing(false);
 
     if (outcome.ok) {
+      lastSuccessfulRef.current = outcome.data;
       const { records: recs, ...rest } = outcome.data;
       setRecords(recs);
       setMeta(rest);
@@ -88,17 +99,16 @@ export function useLiveMarketPrices() {
     if (outcome.reason === 'canceled') return;
     const errReason = outcome.reason;
 
-    setRecords((prev) => {
-      if (prev.length > 0 && status !== 'historical') {
-        setStatus('cached');
-        setStatusMessage(`Cached Data — Offline fallback (${outcome.message})`);
-      } else {
-        setStatus(errReason);
-        setStatusMessage(outcome.message);
-      }
-      return prev;
-    });
-  }, [status]);
+    if (previous?.connection_status === 'historical' && previous.records.length > 0) {
+      setStatus('historical');
+      setStatusMessage(`Live feed unavailable — Historical Market Prices (Not Live) — Archive up to ${previous.latest_report_date ?? '2024-12-31'}`);
+    } else {
+      setStatus(errReason);
+      setStatusMessage(outcome.message);
+      setRecords([]);
+      setMeta(null);
+    }
+  }, []);
 
   useEffect(() => {
     void load(false, 'live');
@@ -110,6 +120,10 @@ export function useLiveMarketPrices() {
     return () => {
       window.clearInterval(id);
       abortRef.current?.abort();
+      if (bgFollowupRef.current !== null) {
+        window.clearTimeout(bgFollowupRef.current);
+        bgFollowupRef.current = null;
+      }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -125,8 +139,8 @@ export function useLiveMarketPrices() {
   }, [status, statusMessage, records.length, meta?.latest_report_date, meta?.fetched_at]);
 
   const refresh = useCallback(() => {
-    void load(true, status === 'historical' ? 'historical' : 'live');
-  }, [load, status]);
+    void load(true, requestedModeRef.current);
+  }, [load]);
 
   const loadHistoricalFallback = useCallback(() => {
     void load(false, 'historical');
