@@ -204,6 +204,108 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({
 
         {renderFormattedBody(message.content)}
 
+        {message.cards && message.cards.length > 0 && (
+          <div className="mt-2 space-y-2">
+            {message.cards.map((card, cIdx) => {
+              if (card.card_type === 'request_draft' && card.data) {
+                const d = card.data as Record<string, unknown>;
+                const targetPage = String(d.target_page || 'sell-produce');
+                return (
+                  <div
+                    key={cIdx}
+                    data-testid="ai-request-draft-card"
+                    className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-2.5 text-[11px] space-y-1.5"
+                  >
+                    <div className="font-bold text-emerald-900">
+                      Draft {String(d.request_type || '').toUpperCase()} Request: {String(d.commodity || '')}
+                    </div>
+                    <div className="text-slate-700">
+                      Qty: {String(d.quantity ?? '?')} {String(d.unit || 'kg')}
+                      {d.expected_price_per_kg_inr ? ` · ₹${String(d.expected_price_per_kg_inr)}/kg` : ''}
+                      {d.district ? ` · ${String(d.district)}` : ''}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sessionStorage.setItem('agripulse_ai_request_draft', JSON.stringify(d));
+                        window.location.hash = targetPage;
+                      }}
+                      className="px-2.5 py-1 rounded-lg bg-[#174D35] text-white font-bold text-[10px] cursor-pointer"
+                    >
+                      Review &amp; Prefill Form →
+                    </button>
+                  </div>
+                );
+              }
+              if (card.card_type === 'offers' && card.items) {
+                return (
+                  <div key={cIdx} data-testid="ai-offers-card" className="space-y-1.5">
+                    {card.items.slice(0, 3).map((o, oIdx) => (
+                      <div
+                        key={oIdx}
+                        className="rounded-xl border border-slate-200 bg-[#FAFDFB] p-2 text-[11px] flex justify-between gap-2"
+                      >
+                        <div>
+                          <span className="font-bold text-slate-900">
+                            #{String(o.rank ?? oIdx + 1)} {String(o.bidder_display_name || '')}
+                          </span>
+                          <div className="text-slate-500">
+                            {String(o.offered_qty_kg)} kg @ ₹{String(o.price_per_kg_inr)}/kg
+                          </div>
+                        </div>
+                        <div className="text-right font-bold text-emerald-800">
+                          {card.role === 'farmer'
+                            ? o.estimated_farmer_net_inr !== null
+                              ? `₹${Number(o.estimated_farmer_net_inr).toLocaleString('en-IN')}`
+                              : 'Unknown Cost'
+                            : o.estimated_buyer_total_inr !== null
+                            ? `₹${Number(o.estimated_buyer_total_inr).toLocaleString('en-IN')}`
+                            : 'Unknown Cost'}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                );
+              }
+              if (card.card_type === 'listings' && card.items) {
+                return (
+                  <div key={cIdx} data-testid="ai-listings-card" className="space-y-1.5">
+                    {card.items.slice(0, 3).map((l, lIdx) => (
+                      <div
+                        key={lIdx}
+                        className="rounded-xl border border-slate-200 bg-[#FAFDFB] p-2 text-[11px] flex justify-between gap-2"
+                      >
+                        <span className="font-semibold text-slate-900">{String(l.product_name || l.commodity)}</span>
+                        <span className="font-bold text-emerald-800">
+                          {String(l.unallocated_qty_kg)} kg @ ₹{String(l.price_per_kg_inr)}/kg
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                );
+              }
+              if (card.card_type === 'deals' && card.items) {
+                return (
+                  <div key={cIdx} data-testid="ai-deals-card" className="space-y-1.5">
+                    {card.items.slice(0, 3).map((d, dIdx) => (
+                      <div
+                        key={dIdx}
+                        className="rounded-xl border border-slate-200 bg-[#FAFDFB] p-2 text-[11px] flex justify-between gap-2"
+                      >
+                        <span className="font-semibold text-slate-900">
+                          Deal #{String(d.deal_id)} · {String(d.commodity)} ({String(d.agreed_qty_kg)} kg)
+                        </span>
+                        <span className="uppercase font-bold text-emerald-800">{String(d.status).replace(/_/g, ' ')}</span>
+                      </div>
+                    ))}
+                  </div>
+                );
+              }
+              return null;
+            })}
+          </div>
+        )}
+
         {message.citations && <SourceCitation citations={message.citations} />}
 
         <div className="mt-2.5 flex items-center justify-between border-t border-[#192C22]/6 pt-2 text-[10px] text-[#65756B]">

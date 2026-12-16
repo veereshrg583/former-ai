@@ -9,7 +9,7 @@ import math
 import re
 import sqlite3
 import uuid
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -337,7 +337,7 @@ def ingest_csv_text(
     earliest_date, latest_date = min(dates), max(dates)
 
     dataset_id = f"ds-{uuid.uuid4().hex[:10]}"
-    created_at = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+    created_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     total_rows = len(raw_rows) - 1
     rejected_rows = len(rejected_reasons)
 

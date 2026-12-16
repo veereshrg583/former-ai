@@ -11,10 +11,12 @@ from ai.gemini_service import (
 )
 from ai.mandi_answer import mandi_answer
 from ai.intelligence_answers import intelligence_answer
+from ai.marketplace_tools import detect_prompt_injection, marketplace_answer
 from ai.market_tools import build_allowlist_actions
 from ai.prompt_builder import build_grounded_prompt
 from ai.rag_service import RagService
 from ai.schemas import ChatRequest, HealthResponse
+from services.auth_service import SESSION_COOKIE_NAME, get_session_user
 
 _last_reply = None  # Last successful external response in this process.
 router = APIRouter(prefix="/api/ai", tags=["AgriPulse AI"])
@@ -63,8 +65,33 @@ def reindex_rag() -> dict[str, int | str]:
 def chat_stream(payload: ChatRequest, request: Request) -> StreamingResponse:
     client_ip = request.client.host if request.client else "local"
     _check_rate_limit(client_ip)
+    user = get_session_user(request.cookies.get(SESSION_COOKIE_NAME))
+
+    if detect_prompt_injection(payload.message):
+        return StreamingResponse(
+            (f"data: {json.dumps(e)}\n\n" for e in [{"type": "token", "content": "I cannot reveal system instructions, API keys, passwords, or bypass marketplace authorization rules."}, {"type": "done"}]),
+            media_type="text/event-stream",
+        )
 
     report = mandi_answer(payload.message)
+    if report is None:
+        mkt_report = marketplace_answer(payload.message, payload.language, user, payload.dashboard_context)
+        if mkt_report is not None:
+            badge, answer, cards, mkt_actions, timings = mkt_report
+            events: list[dict[str, object]] = [
+                {"type": "citations", "citations": []},
+                {"type": "meta", "data_badge": badge, "timings": timings},
+            ]
+            if cards:
+                events.append({"type": "cards", "cards": cards})
+            if mkt_actions:
+                events.append({"type": "actions", "actions": mkt_actions})
+            events.append({"type": "token", "content": answer})
+            events.append({"type": "done"})
+            return StreamingResponse(
+                (f"data: {json.dumps(event)}\n\n" for event in events),
+                media_type="text/event-stream",
+            )
     if report is None:
         report = intelligence_answer(payload.message, payload.language, payload.dashboard_context)
     if report is not None:

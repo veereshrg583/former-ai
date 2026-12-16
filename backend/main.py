@@ -14,6 +14,12 @@ load_dotenv(_BACKEND_DIR.parent / ".env")
 
 from mandi_api import app  # noqa: E402  (includes api.py routes, CORS, and /market-prices)
 from ai.routes import router as ai_router  # noqa: E402
+from marketplace_routes import router as marketplace_router  # noqa: E402
+from notification_routes import router as notification_router  # noqa: E402
+from offer_routes import router as offer_router  # noqa: E402
+from chat_routes import router as chat_router  # noqa: E402
+from deal_routes import router as deal_router  # noqa: E402
+from admin_routes import router as admin_router  # noqa: E402
 from services.auth_service import (  # noqa: E402
     SESSION_COOKIE_NAME,
     AuthError,
@@ -22,7 +28,14 @@ from services.auth_service import (  # noqa: E402
     login_user,
     logout_session,
     register_user,
+    save_onboarding_profile,
+    switch_user_role,
     update_user_profile,
+)
+from services.marketplace_schema import (  # noqa: E402
+    get_buyer_dashboard_summary,
+    get_farmer_dashboard_summary,
+    init_marketplace_schema,
 )
 from services.dataset_service import (  # noqa: E402
     clean_and_impute_series,
@@ -62,6 +75,7 @@ from services.volatility_service import (  # noqa: E402
 )
 
 DATA_CSV = Path(__file__).resolve().parent / "ML_MODULE" / "datasets" / "processed" / "clean.csv"
+init_marketplace_schema()
 
 _DATASET_TOTAL_ROWS: int | None = None
 
@@ -190,16 +204,70 @@ def require_auth_user(request: Request) -> dict[str, Any]:
     return user
 
 
+def require_role(required_role: str):
+    """FastAPI dependency enforcing that the authenticated user holds and/or activates the required role."""
+    def _dep(user: dict[str, Any] = Depends(require_auth_user)) -> dict[str, Any]:
+        if required_role not in user.get("roles", []):
+            raise HTTPException(
+                403,
+                f"This endpoint requires the '{required_role}' role.",
+            )
+        if user.get("active_role") != required_role:
+            raise HTTPException(
+                403,
+                f"Switch active role to '{required_role}' to access this resource.",
+            )
+        return user
+    return _dep
+
+
 class RegisterRequest(BaseModel):
     full_name: str
     username: str
     password: str
+    roles: list[str] = Field(default_factory=lambda: ["farmer"])
+    active_role: str | None = None
 
 
 class LoginRequest(BaseModel):
     username: str
     password: str
     remember_me: bool = False
+    desired_role: str | None = None
+
+
+class SwitchRoleRequest(BaseModel):
+    active_role: str
+
+
+class FarmerProfilePayload(BaseModel):
+    farm_name: str = ""
+    district: str = ""
+    taluk_or_village: str = ""
+    primary_crops: list[str] = Field(default_factory=list)
+    typical_quantity_quintals: float | None = None
+    storage_available: bool = False
+    preferred_mandi: str = "Davangere"
+    phone_contact: str = ""
+
+
+class BuyerProfilePayload(BaseModel):
+    business_name: str = ""
+    buyer_type: str = "wholesaler"
+    district: str = ""
+    service_radius_km: float = 50.0
+    preferred_commodities: list[str] = Field(default_factory=list)
+    typical_order_quintals: float | None = None
+    delivery_preference: str = "pickup_or_delivery"
+    phone_contact: str = ""
+
+
+class OnboardingRequest(BaseModel):
+    roles: list[str] | None = None
+    active_role: str | None = None
+    farmer_profile: FarmerProfilePayload | None = None
+    buyer_profile: BuyerProfilePayload | None = None
+    onboarding_completed: bool = True
 
 
 class ResetPasswordRequest(BaseModel):
@@ -213,6 +281,10 @@ class ProfileUpdateRequest(BaseModel):
     preferred_language: str | None = None
     preferred_commodity: str | None = None
     preferred_market: str | None = None
+    roles: list[str] | None = None
+    active_role: str | None = None
+    farmer_profile: FarmerProfilePayload | None = None
+    buyer_profile: BuyerProfilePayload | None = None
 
 
 @app.post("/api/auth/register")
@@ -222,6 +294,8 @@ def api_auth_register(req: RegisterRequest, response: Response) -> dict[str, Any
             full_name=req.full_name,
             username=req.username,
             password=req.password,
+            roles=req.roles,
+            active_role=req.active_role,
         )
         response.set_cookie(
             key=SESSION_COOKIE_NAME,
@@ -245,6 +319,7 @@ def api_auth_login(req: LoginRequest, request: Request, response: Response) -> d
             password=req.password,
             remember_me=req.remember_me,
             client_ip=client_ip,
+            desired_role=req.desired_role,
         )
         response.set_cookie(
             key=SESSION_COOKIE_NAME,
@@ -255,6 +330,37 @@ def api_auth_login(req: LoginRequest, request: Request, response: Response) -> d
             path="/",
         )
         return {"authenticated": True, "user": user}
+    except AuthError as exc:
+        raise HTTPException(exc.status_code, str(exc)) from None
+
+
+@app.post("/api/auth/switch-role")
+def api_auth_switch_role(
+    req: SwitchRoleRequest,
+    user: dict[str, Any] = Depends(require_auth_user),
+) -> dict[str, Any]:
+    try:
+        updated = switch_user_role(user_id=user["user_id"], active_role=req.active_role)
+        return {"user": updated}
+    except AuthError as exc:
+        raise HTTPException(exc.status_code, str(exc)) from None
+
+
+@app.post("/api/auth/onboarding")
+def api_auth_onboarding(
+    req: OnboardingRequest,
+    user: dict[str, Any] = Depends(require_auth_user),
+) -> dict[str, Any]:
+    try:
+        updated = save_onboarding_profile(
+            user_id=user["user_id"],
+            roles=req.roles,
+            active_role=req.active_role,
+            farmer_profile=req.farmer_profile.model_dump() if req.farmer_profile else None,
+            buyer_profile=req.buyer_profile.model_dump() if req.buyer_profile else None,
+            onboarding_completed=req.onboarding_completed,
+        )
+        return {"user": updated}
     except AuthError as exc:
         raise HTTPException(exc.status_code, str(exc)) from None
 
@@ -296,10 +402,42 @@ def api_auth_update_profile(
             preferred_market=req.preferred_market,
             preferred_language=req.preferred_language,
             preferred_commodity=req.preferred_commodity,
+            roles=req.roles,
+            active_role=req.active_role,
+            farmer_profile=req.farmer_profile.model_dump() if req.farmer_profile else None,
+            buyer_profile=req.buyer_profile.model_dump() if req.buyer_profile else None,
         )
         return {"user": updated}
     except AuthError as exc:
         raise HTTPException(exc.status_code, str(exc)) from None
+
+
+@app.get("/api/marketplace/farmer/summary")
+def api_farmer_dashboard_summary(
+    user: dict[str, Any] = Depends(require_role("farmer")),
+) -> dict[str, Any]:
+    counts = get_farmer_dashboard_summary(user["user_id"])
+    return {
+        "user_id": user["user_id"],
+        "active_role": user["active_role"],
+        "counts": counts,
+        "matching_engine_active": False,
+        "phase": "phase_2_foundation",
+    }
+
+
+@app.get("/api/marketplace/buyer/summary")
+def api_buyer_dashboard_summary(
+    user: dict[str, Any] = Depends(require_role("buyer")),
+) -> dict[str, Any]:
+    counts = get_buyer_dashboard_summary(user["user_id"])
+    return {
+        "user_id": user["user_id"],
+        "active_role": user["active_role"],
+        "counts": counts,
+        "matching_engine_active": False,
+        "phase": "phase_3_foundation",
+    }
 
 
 @app.post("/api/datasets/import")
@@ -672,4 +810,20 @@ def api_optimize_redistribution(req: RedistributionOptimizeRequest) -> dict[str,
 
 
 app.include_router(ai_router)
+app.include_router(marketplace_router)
+app.include_router(notification_router)
+app.include_router(offer_router)
+app.include_router(chat_router)
+app.include_router(deal_router)
+app.include_router(admin_router)
 app.title = "AgriPulse AI Unified Backend (ML + AGMARKNET + Datasets + Supply-Demand + Gemini + RAG)"
+
+
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(self), geolocation=(self)")
+    return response

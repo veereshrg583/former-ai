@@ -17,6 +17,7 @@ import {
   Loader2,
   Lock,
   ShieldCheck,
+  ShoppingBag,
   Sprout,
   User,
 } from 'lucide-react';
@@ -24,12 +25,13 @@ import farmerHero from '@/assets/farmer-tomato-sunrise.jpg';
 import { AnimatedLogo } from '@/components/brand/AnimatedLogo';
 import { LanguageSelector } from '@/components/common/LanguageSelector';
 import { useAuth } from '@/context/AuthContext';
-import { confirmPasswordReset } from '@/services/authService';
+import { confirmPasswordReset, UserRole } from '@/services/authService';
 
 type AuthMode = 'login' | 'register' | 'reset';
 
 interface AuthPageProps {
   initialMode?: AuthMode;
+  initialRole?: UserRole;
   redirectTarget?: string;
   onSuccess: (target: string) => void;
   onBackHome: () => void;
@@ -37,6 +39,7 @@ interface AuthPageProps {
 
 export const AuthPage: React.FC<AuthPageProps> = ({
   initialMode = 'login',
+  initialRole = 'farmer',
   redirectTarget = 'overview',
   onSuccess,
   onBackHome,
@@ -45,6 +48,8 @@ export const AuthPage: React.FC<AuthPageProps> = ({
   const { login, register, refreshSession } = useAuth();
 
   const [mode, setMode] = useState<AuthMode>(initialMode);
+  const [selectedRole, setSelectedRole] = useState<UserRole>(initialRole);
+  const [alsoOtherRole, setAlsoOtherRole] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [infoMsg, setInfoMsg] = useState<string | null>(null);
@@ -98,6 +103,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
         username: loginUsername,
         password: loginPassword,
         remember_me: rememberMe,
+        desired_role: selectedRole,
       });
       onSuccess(redirectTarget);
     } catch (err) {
@@ -117,10 +123,13 @@ export const AuthPage: React.FC<AuthPageProps> = ({
     }
     setSubmitting(true);
     try {
+      const roles: UserRole[] = alsoOtherRole ? ['farmer', 'buyer'] : [selectedRole];
       const res = await register({
         full_name: regName,
         username: regUsername,
         password: regPassword,
+        roles,
+        active_role: selectedRole,
       });
       if (res.recovery_code) {
         setIssuedRecoveryCode(res.recovery_code);
@@ -284,8 +293,48 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                         Login to AgriPulse AI
                       </h1>
                       <p className="mt-1 text-xs text-[#65756B]">
-                        Sign in with your username and password to open your dashboard.
+                        Choose your workspace role and sign in with your username.
                       </p>
+                    </div>
+
+                    {/* Two-column Role Selector */}
+                    <div className="grid grid-cols-2 gap-3" role="radiogroup" aria-label="Select account role">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedRole('farmer')}
+                        data-testid="role-select-farmer"
+                        className={`flex flex-col items-start gap-1.5 rounded-2xl border-2 p-3 text-left transition-all cursor-pointer ${
+                          selectedRole === 'farmer'
+                            ? 'border-[#174D35] bg-[#EEF7F1] shadow-sm'
+                            : 'border-[#192C22]/10 bg-[#F9FBF9] hover:border-[#174D35]/40'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <Sprout className={`h-4 w-4 ${selectedRole === 'farmer' ? 'text-[#174D35]' : 'text-[#65756B]'}`} />
+                          <span className="text-xs font-bold text-[#192C22]">Farmer</span>
+                        </div>
+                        <span className="text-[11px] leading-snug text-[#5A6C61]">
+                          Sell agricultural products
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedRole('buyer')}
+                        data-testid="role-select-buyer"
+                        className={`flex flex-col items-start gap-1.5 rounded-2xl border-2 p-3 text-left transition-all cursor-pointer ${
+                          selectedRole === 'buyer'
+                            ? 'border-[#174D35] bg-[#EEF7F1] shadow-sm'
+                            : 'border-[#192C22]/10 bg-[#F9FBF9] hover:border-[#174D35]/40'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <ShoppingBag className={`h-4 w-4 ${selectedRole === 'buyer' ? 'text-[#174D35]' : 'text-[#65756B]'}`} />
+                          <span className="text-xs font-bold text-[#192C22]">Buyer</span>
+                        </div>
+                        <span className="text-[11px] leading-snug text-[#5A6C61]">
+                          Purchase agricultural products
+                        </span>
+                      </button>
                     </div>
 
                     {errorMsg && (
@@ -420,8 +469,63 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                         Create AgriPulse Account
                       </h1>
                       <p className="mt-1 text-xs text-[#65756B]">
-                        Choose a unique username to save your datasets and market forecasts.
+                        Select your primary role and create your marketplace account.
                       </p>
+                    </div>
+
+                    {/* Two-column Role Selector */}
+                    <div className="space-y-2">
+                      <div className="grid grid-cols-2 gap-3" role="radiogroup" aria-label="Select primary role">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedRole('farmer')}
+                          data-testid="reg-role-farmer"
+                          className={`flex flex-col items-start gap-1.5 rounded-2xl border-2 p-3 text-left transition-all cursor-pointer ${
+                            selectedRole === 'farmer'
+                              ? 'border-[#174D35] bg-[#EEF7F1] shadow-sm'
+                              : 'border-[#192C22]/10 bg-[#F9FBF9] hover:border-[#174D35]/40'
+                          }`}
+                        >
+                          <div className="flex items-center gap-2">
+                            <Sprout className={`h-4 w-4 ${selectedRole === 'farmer' ? 'text-[#174D35]' : 'text-[#65756B]'}`} />
+                            <span className="text-xs font-bold text-[#192C22]">Farmer</span>
+                          </div>
+                          <span className="text-[11px] leading-snug text-[#5A6C61]">
+                            Sell agricultural products
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedRole('buyer')}
+                          data-testid="reg-role-buyer"
+                          className={`flex flex-col items-start gap-1.5 rounded-2xl border-2 p-3 text-left transition-all cursor-pointer ${
+                            selectedRole === 'buyer'
+                              ? 'border-[#174D35] bg-[#EEF7F1] shadow-sm'
+                              : 'border-[#192C22]/10 bg-[#F9FBF9] hover:border-[#174D35]/40'
+                          }`}
+                        >
+                          <div className="flex items-center gap-2">
+                            <ShoppingBag className={`h-4 w-4 ${selectedRole === 'buyer' ? 'text-[#174D35]' : 'text-[#65756B]'}`} />
+                            <span className="text-xs font-bold text-[#192C22]">Buyer</span>
+                          </div>
+                          <span className="text-[11px] leading-snug text-[#5A6C61]">
+                            Purchase agricultural products
+                          </span>
+                        </button>
+                      </div>
+                      <label className="flex items-center gap-2 text-[11px] text-[#4C6255] cursor-pointer pl-1">
+                        <input
+                          type="checkbox"
+                          checked={alsoOtherRole}
+                          onChange={(e) => setAlsoOtherRole(e.target.checked)}
+                          className="rounded border-[#192C22]/30 text-[#174D35] focus:ring-[#174D35]"
+                        />
+                        <span>
+                          {selectedRole === 'farmer'
+                            ? 'Also enable Buyer role (dual Farmer & Buyer account)'
+                            : 'Also enable Farmer role (dual Buyer & Farmer account)'}
+                        </span>
+                      </label>
                     </div>
 
                     {errorMsg && (

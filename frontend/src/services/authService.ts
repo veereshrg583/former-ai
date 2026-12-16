@@ -1,9 +1,45 @@
 import axios from 'axios';
 
+export type UserRole = 'farmer' | 'buyer';
+
+export interface FarmerProfile {
+  farm_name: string;
+  district: string;
+  taluk_or_village: string;
+  primary_crops: string[];
+  typical_quantity_quintals: number | null;
+  storage_available: boolean;
+  preferred_mandi: string;
+  phone_contact: string;
+  updated_at?: string;
+}
+
+export interface BuyerProfile {
+  business_name: string;
+  buyer_type: string;
+  district: string;
+  service_radius_km: number;
+  preferred_commodities: string[];
+  typical_order_quintals: number | null;
+  delivery_preference: string;
+  phone_contact: string;
+  updated_at?: string;
+}
+
 export interface AuthUser {
   user_id: string;
   full_name: string;
   username: string;
+  roles: UserRole[];
+  active_role: UserRole;
+  onboarding_completed: boolean;
+  verification_status: string;
+  account_status?: 'active' | 'restricted' | 'suspended';
+  admin_role?: 'none' | 'admin' | 'moderator' | 'dispute_reviewer';
+  restriction_reason?: string;
+  is_adult_confirmed?: boolean;
+  farmer_profile: FarmerProfile | null;
+  buyer_profile: BuyerProfile | null;
   created_at: string;
   preferences: {
     preferred_language: 'en' | 'kn' | 'hi';
@@ -50,6 +86,8 @@ export async function registerAccount(payload: {
   full_name: string;
   username: string;
   password: string;
+  roles?: UserRole[];
+  active_role?: UserRole;
 }): Promise<{ user: AuthUser; recovery_code: string }> {
   try {
     const { data } = await authHttp.post<SessionResponse>('/api/auth/register', payload);
@@ -64,6 +102,7 @@ export async function loginAccount(payload: {
   username: string;
   password: string;
   remember_me?: boolean;
+  desired_role?: UserRole;
 }): Promise<AuthUser> {
   try {
     const { data } = await authHttp.post<SessionResponse>('/api/auth/login', payload);
@@ -71,6 +110,30 @@ export async function loginAccount(payload: {
     return data.user;
   } catch (err) {
     throw new Error(extractError(err, 'Invalid username or password.'));
+  }
+}
+
+export async function switchActiveRole(active_role: UserRole): Promise<AuthUser> {
+  try {
+    const { data } = await authHttp.post<{ user: AuthUser }>('/api/auth/switch-role', { active_role });
+    return data.user;
+  } catch (err) {
+    throw new Error(extractError(err, 'Could not switch active role.'));
+  }
+}
+
+export async function submitOnboarding(payload: {
+  roles?: UserRole[];
+  active_role?: UserRole;
+  farmer_profile?: FarmerProfile | null;
+  buyer_profile?: BuyerProfile | null;
+  onboarding_completed?: boolean;
+}): Promise<AuthUser> {
+  try {
+    const { data } = await authHttp.post<{ user: AuthUser }>('/api/auth/onboarding', payload);
+    return data.user;
+  } catch (err) {
+    throw new Error(extractError(err, 'Could not save onboarding profile.'));
   }
 }
 
@@ -100,6 +163,10 @@ export async function updateUserProfile(payload: {
   preferred_market?: string;
   preferred_language?: 'en' | 'kn' | 'hi';
   preferred_commodity?: 'Tomato' | 'Onion';
+  roles?: UserRole[];
+  active_role?: UserRole;
+  farmer_profile?: FarmerProfile | null;
+  buyer_profile?: BuyerProfile | null;
 }): Promise<AuthUser> {
   try {
     const { data } = await authHttp.put<{ user: AuthUser }>('/api/auth/profile', payload);
