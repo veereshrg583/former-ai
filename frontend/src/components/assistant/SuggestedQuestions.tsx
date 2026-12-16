@@ -2,7 +2,36 @@ import React from 'react';
 import { Sparkles } from 'lucide-react';
 import { NavPageId } from '@/types/market';
 
-const PAGE_SUGGESTIONS: Record<NavPageId, string[]> = {
+const FARMER_SUGGESTIONS: string[] = [
+  'Where can I sell my tomatoes?',
+  "What is today's latest reported onion price?",
+  'How much will I receive after transport costs?',
+  'How do I create a selling request?',
+  'How can I compare buyer offers?',
+];
+
+const BUYER_SUGGESTIONS: string[] = [
+  'Where can I purchase tomatoes at a lower price?',
+  'What is the latest reported onion price?',
+  'How many kilograms can I buy within ₹1,000?',
+  'Which mandi has the lowest reported vegetable prices?',
+  'How do I find nearby farmers?',
+  'How can I compare two farmer offers?',
+  'How do transportation costs affect my purchase?',
+];
+
+const PAGE_SUGGESTIONS: Partial<Record<NavPageId, string[]>> = {
+  'buyer-home': BUYER_SUGGESTIONS,
+  'my-requests': BUYER_SUGGESTIONS,
+  'browse-produce': BUYER_SUGGESTIONS,
+  'sell-requests': BUYER_SUGGESTIONS,
+  'price-intelligence': BUYER_SUGGESTIONS,
+  'farmer-home': FARMER_SUGGESTIONS,
+  'sell-produce': FARMER_SUGGESTIONS,
+  'my-listings': FARMER_SUGGESTIONS,
+  'buy-requests': FARMER_SUGGESTIONS,
+  offers: FARMER_SUGGESTIONS,
+  deals: FARMER_SUGGESTIONS,
   overview: [
     'Explain my dashboard',
     "Show today's available market data",
@@ -39,7 +68,7 @@ export const SuggestedQuestions: React.FC<{
   activePage: NavPageId;
   onSelect: (question: string) => void;
 }> = ({ activePage, onSelect }) => {
-  const suggestions = PAGE_SUGGESTIONS[activePage] ?? PAGE_SUGGESTIONS.overview;
+  const suggestions = PAGE_SUGGESTIONS[activePage] ?? PAGE_SUGGESTIONS.overview ?? [];
 
   return (
     <div className="space-y-2">

@@ -1,6 +1,12 @@
-# AgriPulse AI — HackIgnite 1.0 (PS02)
+# AgriPulse AI 2.0 — HackIgnite 1.0 (PS02)
 
-AgriPulse AI is a full-stack agricultural market intelligence platform for Karnataka mandis (**Tomato** and **Onion**), combining a cinematic React + TypeScript dashboard, a FastAPI ML & AGMARKNET backend, and an isolated Gemini + RAG AI assistant.
+AgriPulse AI 2.0 is a real-time **Farmer–Buyer agricultural marketplace** and **market intelligence platform** featuring dual-role accounts (Farmer, Buyer, and Admin), location-based matching, real-time WebSocket notifications, competitive offers ranked by net proceeds or total purchase cost, private negotiation chat, bilateral deal confirmation with inventory tracking, historical ML price forecasting, live/cached AGMARKNET mandi prices, and a role-aware multilingual AI assistant (English, Kannada, Hindi).
+
+## Key Documentation
+- [PROJECT_A_TO_Z_README.md](PROJECT_A_TO_Z_README.md) — Beginner-friendly A–Z guide, demo script & 50 Judge Q&As
+- [FINAL_PROJECT_AUDIT_REPORT.md](FINAL_PROJECT_AUDIT_REPORT.md) — Final Phase 12 audit & go/no-go assessment
+- [PRODUCTION_READINESS_CHECKLIST.md](PRODUCTION_READINESS_CHECKLIST.md) & [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)
+- [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) & [BACKUP_AND_RESTORE_GUIDE.md](BACKUP_AND_RESTORE_GUIDE.md)
 
 ## Technology Stack
 

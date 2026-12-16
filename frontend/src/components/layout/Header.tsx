@@ -1,17 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
-  AlertTriangle,
   Bell,
-  Info,
   LogOut,
   PanelLeft,
   Search,
-  TrendingUp,
   User,
   X,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import { useNotifications } from '@/context/NotificationContext';
 import { AgriPulseLogo } from '@/components/common/BrandAssets';
 import { DemoBadge } from '@/components/common/DemoBadge';
 import { LanguageSelector } from '@/components/common/LanguageSelector';
@@ -28,6 +26,7 @@ interface HeaderProps {
   alerts: AlertItem[];
   sidebarOpen: boolean;
   onToggleSidebar: () => void;
+  onNavigate?: (page: NavPageId) => void;
   onChangeCommodity: (c: Commodity) => void;
   onChangeMarket: (m: Market) => void;
   onChangeDataset: (id: string, label: string) => void;
@@ -47,9 +46,10 @@ export const Header: React.FC<HeaderProps> = ({
   market,
   datasetId,
   importedDatasetLabel,
-  alerts,
+  alerts: _alerts,
   sidebarOpen,
   onToggleSidebar,
+  onNavigate,
   onChangeCommodity,
   onChangeMarket,
   onChangeDataset,
@@ -57,18 +57,20 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const prefersReduced = useReducedMotion();
   const { t } = useLanguage();
-  const { user, logout } = useAuth();
+  const { user, logout, switchRole } = useAuth();
+  const { unreadCount, notifications, connectionStatus, markRead, markAllRead } = useNotifications();
   const [profileOpen, setProfileOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [alertsOpen, setAlertsOpen] = useState(false);
-  const [dismissedIds, setDismissedIds] = useState<string[]>([]);
 
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const alertsContainerRef = useRef<HTMLDivElement>(null);
 
-  const navKeyMap: Record<NavPageId, string> = {
+  const navKeyMap: Partial<Record<NavPageId, string>> = {
+    'farmer-home': 'farmer.workspaceBadge',
+    'buyer-home': 'buyer.workspaceBadge',
     overview: 'nav.overview',
     'data-management': 'nav.dataManagement',
     'price-forecasting': 'nav.priceForecasting',
@@ -76,7 +78,23 @@ export const Header: React.FC<HeaderProps> = ({
     'market-recommendation': 'nav.marketRecommendation',
     'what-if': 'nav.whatIf',
   };
-  const pageTitle = t(navKeyMap[activePage] ?? 'nav.overview');
+  const customTitles: Partial<Record<NavPageId, string>> = {
+    'price-intelligence': 'Price Intelligence',
+    'sell-produce': 'Sell Products',
+    'my-listings': 'My Listings',
+    'buy-requests': 'Nearby Buy Requests',
+    'browse-produce': 'Browse Produce',
+    'my-requests': 'My Purchase Requests',
+    'sell-requests': 'Nearby Sell Requests',
+    offers: 'Offers & Bids',
+    deals: 'Deals',
+    messages: 'Messages',
+    notifications: 'Notifications',
+    profile: 'Profile & Settings',
+  };
+  const pageTitle = navKeyMap[activePage]
+    ? t(navKeyMap[activePage]!)
+    : (customTitles[activePage] ?? t('nav.overview'));
 
   const allEntries: SearchEntry[] = useMemo(() => {
     const entries: SearchEntry[] = [];
@@ -111,10 +129,6 @@ export const Header: React.FC<HeaderProps> = ({
   }, [query]);
 
   useEffect(() => {
-    setDismissedIds([]);
-  }, [commodity, market]);
-
-  useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
       if (
         searchContainerRef.current &&
@@ -132,8 +146,6 @@ export const Header: React.FC<HeaderProps> = ({
     document.addEventListener('mousedown', handleOutside);
     return () => document.removeEventListener('mousedown', handleOutside);
   }, []);
-
-  const visibleAlerts = alerts.filter((a) => !dismissedIds.includes(a.id));
 
   const handleSelectEntry = (entry: SearchEntry) => {
     onSelectSearchMatch(entry.commodity, entry.market);
@@ -350,19 +362,23 @@ export const Header: React.FC<HeaderProps> = ({
           />
           <LanguageSelector compact />
 
-          {/* Notifications */}
+          {/* Real-Time Notifications */}
           <div ref={alertsContainerRef} className="relative">
             <button
               type="button"
+              data-testid="header-notif-bell"
               onClick={() => setAlertsOpen((o) => !o)}
-              aria-label={`Notifications (${visibleAlerts.length} active)`}
+              aria-label={`Notifications (${unreadCount} unread)`}
               aria-expanded={alertsOpen}
               className="glass-warm relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-[#192C22] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#174D35]"
             >
               <Bell className="h-4.5 w-4.5" strokeWidth={1.85} />
-              {visibleAlerts.length > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-4.5 min-w-[18px] items-center justify-center rounded-full bg-[#DC5B52] px-1 text-[10px] font-bold text-white tabular-nums">
-                  {visibleAlerts.length}
+              {unreadCount > 0 && (
+                <span
+                  data-testid="header-notif-badge"
+                  className="absolute -right-0.5 -top-0.5 flex h-4.5 min-w-[18px] items-center justify-center rounded-full bg-[#DC5B52] px-1 text-[10px] font-bold text-white tabular-nums"
+                >
+                  {unreadCount}
                 </span>
               )}
             </button>
@@ -371,7 +387,7 @@ export const Header: React.FC<HeaderProps> = ({
               {alertsOpen && (
                 <motion.div
                   role="region"
-                  aria-label="Market notifications"
+                  aria-label="Marketplace notifications"
                   initial={prefersReduced ? false : { opacity: 0, y: 8, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={prefersReduced ? undefined : { opacity: 0, y: 6, scale: 0.98 }}
@@ -380,59 +396,65 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   <div className="mb-2 flex items-center justify-between px-1">
                     <span className="text-xs font-bold text-[#192C22]">
-                      Sample market alerts
+                      Notifications ({connectionStatus === 'connected' ? 'Live' : 'Offline'})
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => setAlertsOpen(false)}
-                      aria-label="Close notifications"
-                      className="rounded-full p-1 text-[#65756B] hover:bg-[#F5F8F5] hover:text-[#192C22]"
-                    >
-                      <X className="h-3.5 w-3.5" />
-                    </button>
+                    <div className="flex items-center gap-2">
+                      {unreadCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => void markAllRead()}
+                          className="text-[10px] font-bold text-[#174D35] hover:underline cursor-pointer"
+                        >
+                          Mark all read
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setAlertsOpen(false)}
+                        aria-label="Close notifications"
+                        className="rounded-full p-1 text-[#65756B] hover:bg-[#F5F8F5] hover:text-[#192C22]"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
                   </div>
-                  {visibleAlerts.length === 0 ? (
+                  {notifications.length === 0 ? (
                     <p className="rounded-xl bg-[#F5F8F5] p-3 text-xs text-[#65756B]">
-                      All alerts dismissed for {commodity} in {market}.
+                      No notifications yet. Live matching alerts will appear here.
                     </p>
                   ) : (
-                    <ul className="space-y-2">
-                      {visibleAlerts.map((alert) => (
+                    <ul className="space-y-1.5 max-h-64 overflow-y-auto">
+                      {notifications.slice(0, 6).map((n) => (
                         <li
-                          key={alert.id}
-                          className="flex items-start justify-between gap-2 rounded-xl border border-[#192C22]/8 bg-[#F5F8F5]/80 p-2.5"
+                          key={n.notification_id}
+                          className={`rounded-xl border p-2.5 cursor-pointer transition-colors ${
+                            n.status === 'unread'
+                              ? 'border-emerald-200 bg-emerald-50/70'
+                              : 'border-[#192C22]/8 bg-[#F5F8F5]/70'
+                          }`}
+                          onClick={() => {
+                            if (!n.is_read) void markRead(n.notification_id);
+                            setAlertsOpen(false);
+                            const dest = (n.action_url.replace(/^#/, '') || 'notifications') as NavPageId;
+                            onNavigate?.(dest);
+                          }}
                         >
-                          <div className="flex items-start gap-2">
-                            {alert.severity === 'danger' ? (
-                              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#DC5B52]" />
-                            ) : alert.severity === 'warning' ? (
-                              <TrendingUp className="mt-0.5 h-4 w-4 shrink-0 text-[#B87520]" />
-                            ) : (
-                              <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#174D35]" />
-                            )}
-                            <div>
-                              <p className="text-xs font-semibold text-[#192C22]">
-                                {alert.title}
-                              </p>
-                              <p className="mt-0.5 text-[11px] leading-relaxed text-[#65756B]">
-                                {alert.detail}
-                              </p>
-                            </div>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setDismissedIds((prev) => [...prev, alert.id])
-                            }
-                            aria-label={`Dismiss ${alert.title}`}
-                            className="rounded-full p-1 text-[#65756B] hover:bg-white hover:text-[#192C22]"
-                          >
-                            <X className="h-3.5 w-3.5" />
-                          </button>
+                          <p className="text-xs font-semibold text-[#192C22]">{n.title}</p>
+                          <p className="mt-0.5 text-[11px] leading-snug text-[#65756B]">{n.body}</p>
                         </li>
                       ))}
                     </ul>
                   )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAlertsOpen(false);
+                      onNavigate?.('notifications');
+                    }}
+                    className="mt-2.5 w-full rounded-xl bg-[#174D35] py-1.5 text-center text-xs font-bold text-white hover:bg-[#103D29] cursor-pointer"
+                  >
+                    Open Notification Center
+                  </button>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -465,7 +487,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <div
                   role="region"
                   aria-label="User profile details"
-                  className="absolute right-0 top-11 z-40 w-60 rounded-2xl border border-[#192C22]/12 bg-white p-3.5 shadow-xl"
+                  className="absolute right-0 top-11 z-40 w-64 rounded-2xl border border-[#192C22]/12 bg-white p-3.5 shadow-xl"
                 >
                   <div className="flex items-center gap-2.5 border-b border-[#192C22]/8 pb-2.5">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#174D35] text-xs font-bold text-[#FFE2AD]">
@@ -476,10 +498,44 @@ export const Header: React.FC<HeaderProps> = ({
                         {user.full_name}
                       </div>
                       <div className="truncate text-[11px] font-semibold text-[#247A4B]">
-                        @{user.username}
+                        @{user.username} · <span className="capitalize">{user.active_role}</span>
                       </div>
                     </div>
                   </div>
+                  {user.roles.length > 1 && (
+                    <div className="mt-2.5 flex items-center gap-1.5">
+                      {user.roles.map((r) => (
+                        <button
+                          key={r}
+                          type="button"
+                          onClick={() => {
+                            void switchRole(r).then((updated) => {
+                              setProfileOpen(false);
+                              onNavigate?.(updated.active_role === 'buyer' ? 'buyer-home' : 'farmer-home');
+                            });
+                          }}
+                          className={`flex-1 rounded-lg py-1 text-[11px] font-semibold capitalize border cursor-pointer ${
+                            user.active_role === r
+                              ? 'bg-[#174D35] text-white border-[#174D35]'
+                              : 'bg-[#F5F8F5] text-[#192C22] border-[#192C22]/10'
+                          }`}
+                        >
+                          {r}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProfileOpen(false);
+                      onNavigate?.('profile');
+                    }}
+                    className="mt-2.5 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#192C22]/15 bg-[#F5F8F5] px-3 py-1.5 text-xs font-semibold text-[#192C22] hover:bg-[#EEF7F1]"
+                  >
+                    <User className="h-3.5 w-3.5" />
+                    Profile & Role Settings
+                  </button>
                   <button
                     type="button"
                     onClick={() => {
@@ -488,7 +544,7 @@ export const Header: React.FC<HeaderProps> = ({
                         window.location.hash = 'login';
                       });
                     }}
-                    className="mt-3 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#F7C6C2] bg-[#FEF1F0] px-3 py-1.5 text-xs font-semibold text-[#DC5B52] hover:bg-[#F7C6C2]/40"
+                    className="mt-2 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#F7C6C2] bg-[#FEF1F0] px-3 py-1.5 text-xs font-semibold text-[#DC5B52] hover:bg-[#F7C6C2]/40"
                   >
                     <LogOut className="h-3.5 w-3.5" />
                     Logout

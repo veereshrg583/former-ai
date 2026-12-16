@@ -49,6 +49,9 @@ export function useAssistant() {
         if (!valid) continue;
         if (valid.type === 'navigate') {
           const page = valid.payload.page as NavPageId;
+          if (raw.payload && typeof raw.payload.draft === 'object' && raw.payload.draft !== null) {
+            sessionStorage.setItem('agripulse_ai_request_draft', JSON.stringify(raw.payload.draft));
+          }
           actions.onNavigate(page);
           executed.push(`Opened ${page}`);
         } else if (valid.type === 'set_commodity') {
@@ -166,6 +169,12 @@ export function useAssistant() {
                   )
                 );
               }
+            } else if (ev.type === 'cards' && ev.cards) {
+              setMessages((prev) =>
+                prev.map((m) =>
+                  m.id === assistantId ? { ...m, cards: ev.cards } : m
+                )
+              );
             } else if (ev.type === 'meta') {
               if (typeof ev.gemini_connected === 'boolean') {
                 setGeminiStatus(

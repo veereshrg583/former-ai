@@ -1,5 +1,6 @@
 import {
   AssistantActionCommand,
+  AssistantCardItem,
   AssistantLanguage,
   GeminiConnectionStatus,
   SourceCitationItem,
@@ -27,10 +28,11 @@ export interface ChatRequestPayload {
 }
 
 export interface StreamEvent {
-  type: 'token' | 'citations' | 'actions' | 'meta' | 'error' | 'done';
+  type: 'token' | 'citations' | 'actions' | 'cards' | 'meta' | 'error' | 'done';
   content?: string;
   citations?: SourceCitationItem[];
   actions?: AssistantActionCommand[];
+  cards?: AssistantCardItem[];
   gemini_connected?: boolean;
   data_badge?: string;
 }
@@ -43,6 +45,7 @@ export async function checkAiHealth(): Promise<{
   const timeout = window.setTimeout(() => controller.abort(), 3500);
   try {
     const res = await fetch(`${BACKEND_BASE_URL}/api/ai/health`, {
+      credentials: 'include',
       signal: controller.signal,
     });
     if (!res.ok) {
@@ -73,6 +76,7 @@ export async function streamAssistantChat(
 ): Promise<void> {
   const res = await fetch(`${BACKEND_BASE_URL}/api/ai/chat/stream`, {
     method: 'POST',
+    credentials: 'include',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
     signal,

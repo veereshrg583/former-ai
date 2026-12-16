@@ -75,7 +75,7 @@ export const AgriPulseDock: React.FC<AgriPulseDockProps> = ({
 }) => {
   const prefersReduced = useReducedMotion();
   const { t } = useLanguage();
-  const navKeyMap: Record<NavPageId, string> = {
+  const navKeyMap: Partial<Record<NavPageId, string>> = {
     overview: 'nav.overview',
     'data-management': 'nav.dataManagement',
     'price-forecasting': 'nav.priceForecasting',

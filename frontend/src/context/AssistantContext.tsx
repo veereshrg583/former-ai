@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/i18n/LanguageContext';
 import {
   Commodity,
@@ -35,12 +36,20 @@ export interface AssistantActionCommand {
   payload: Record<string, string | number>;
 }
 
+export interface AssistantCardItem {
+  card_type: 'request_draft' | 'offers' | 'listings' | 'deals';
+  role?: 'farmer' | 'buyer';
+  data?: Record<string, unknown>;
+  items?: Array<Record<string, unknown>>;
+}
+
 export interface ChatMessageItem {
   id: string;
   role: 'user' | 'assistant';
   content: string;
   createdAt: string;
   citations?: SourceCitationItem[];
+  cards?: AssistantCardItem[];
   dataBadge?: string;
   actionsExecuted?: string[];
   error?: boolean;
@@ -102,6 +111,8 @@ export const AssistantProvider: React.FC<{
   children: React.ReactNode;
 }> = ({ dashboard, actions, children }) => {
   const { language: appLanguage } = useLanguage();
+  const { user } = useAuth();
+  const activeRole = user?.active_role;
   const [isOpen, setIsOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
@@ -115,6 +126,11 @@ export const AssistantProvider: React.FC<{
   useEffect(() => {
     setLanguage(appLanguage);
   }, [appLanguage]);
+
+  // Reset assistant conversation when active marketplace role or user changes to prevent cross-role context leakage
+  useEffect(() => {
+    setMessages([]);
+  }, [user?.user_id, activeRole]);
 
   const clearConversation = () => {
     setMessages([]);
